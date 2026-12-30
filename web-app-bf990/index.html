@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>BF990</title>
+<style>
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#232a37;--label:#656f7c;--border:#bec9d5;--grid:#ccc;--accent:#206f9b;--on-accent:#fff;--trend:#d66e14;--error:#9b2620}
+@media(prefers-color-scheme:dark){:root{--bg:#141822;--surface:#272e3d;--ink:#edf0f8;--label:#bec8d7;--border:#5a667a;--grid:#505a69;--accent:#64beeb;--on-accent:#0c1e2c;--trend:#ffaa50;--error:#ff9a90}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+select{min-height:40px;padding:0 8px;font:inherit;color:var(--label);background:var(--surface);border:1px solid var(--border);border-radius:12px}
+h1{color:var(--accent);font-size:1.5rem;margin:0}
+#status{margin:4px 0 12px}
+#status.error{color:var(--error)}
+.buttons{display:flex;gap:6px;max-width:560px;margin-bottom:8px}
+button{flex:1;min-height:48px;font:inherit;color:var(--label);background:var(--surface);border:1px solid var(--border);border-radius:16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:bold}
+#charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}
+section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:8px;min-width:0;position:relative}
+h2{margin:4px 0;text-align:center;font-size:1.15rem;color:var(--label)}
+svg{display:block;width:100%;height:190px;touch-action:pan-y}
+svg text{fill:var(--label);font-size:12px}
+.grid{stroke:var(--grid)}
+.trend{stroke:var(--trend);stroke-width:2;stroke-dasharray:8 5}
+.line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.dot{fill:var(--accent)}
+.cursor{stroke:var(--label);visibility:hidden}
+.tip{position:absolute;top:36px;padding:3px 8px;border-radius:8px;background:var(--ink);color:var(--surface);font-size:13px;white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
+a{color:var(--accent)}
+#note{color:var(--label);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="title"></h1><select id="language"><option value="de">Deutsch</option><option value="en">English</option></select></header>
+<p id="status" role="status"></p>
+<div class="buttons" id="users" hidden></div>
+<div class="buttons" id="ranges"></div>
+<div id="charts"></div>
+<p id="note"></p>
+<p><a id="backup" href="cgi/api.cgi?backup=1" download></a></p>
+</main>
+<script src="timeline.js?v=3"></script>
+</body>
+</html>

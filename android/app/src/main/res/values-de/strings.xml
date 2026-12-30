@@ -51,6 +51,8 @@
     <string name="backup_saved">Sicherung gespeichert.</string>
     <string name="backup_failed">Sicherung fehlgeschlagen: %1$s</string>
     <string name="backup_no_picker">Auf diesem Telefon ist keine Dateiauswahl verfügbar.</string>
+    <string name="restore_web">Von Webseite wiederherstellen</string>
+    <string name="restore_web_address">Zuerst unter Web-Übertragung die Adresse eingeben und speichern.</string>
     <string name="restore_failed">Wiederherstellung fehlgeschlagen: %1$s</string>
     <string name="restore_nothing">Nichts zu importieren: Alle %1$d Messungen sind bereits vorhanden, älter oder ungültig.</string>
     <string name="restore_confirm">%1$d Messungen für Benutzer %2$s.\nNeu: %3$d\nNeuer als gespeichert: %4$d\nBereits vorhanden oder älter: %5$d\nUngültig: %6$d\n\nNeue und neuere Messungen importieren?</string>
@@ -153,4 +155,13 @@
     <string name="sex_unknown">"Nicht gesetzt (kombinierte Bereiche)"</string>
     <string name="sex_female">"Weiblich"</string>
     <string name="sex_male">"Männlich"</string>
+    <string name="upload">Web-Übertragung</string>
+    <string name="upload_help">Optional. Sendet die gespeicherten Messungen aller Benutzer über WLAN an die eigene BF990-Webseite, unverschlüsselt, außer die Adresse beginnt mit https. Ohne Adresse wird nichts gesendet.</string>
+    <string name="upload_save">Speichern und jetzt senden</string>
+    <string name="upload_off">Übertragung ist aus.</string>
+    <string name="upload_started">Wird gesendet …</string>
+    <string name="upload_sent">%1$d Messungen gesendet.</string>
+    <string name="upload_invalid">Das ist keine gültige Webadresse.</string>
+    <string name="upload_status">Letzte Übertragung: %1$s\nWartend: %2$d</string>
+    <string name="upload_failed">Letzter Versuch fehlgeschlagen: %1$s</string>
 </resources>

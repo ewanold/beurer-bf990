@@ -1,4 +1,6 @@
 database/
+web-app-bf990/archive/*
+!web-app-bf990/archive/.htaccess
 __pycache__/
 *.pyc
 .venv/

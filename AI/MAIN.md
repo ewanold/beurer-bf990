@@ -40,6 +40,7 @@ Native Python with system dbus/GLib and BlueZ. No packages were installed during
 - [DEVICE_API.md](DEVICE_API.md): BF990 evidence and protocol limits.
 - [DATA_FORMAT.md](DATA_FORMAT.md): observed packet layouts and unknown fields.
 - [BF990_RESEARCH.md](BF990_RESEARCH.md): public search limits and primary references.
+- [Web timeline](../web-app-bf990/AI/MAIN.md): separate sub-project, private web page fed by the app.
 - [LOG.md](LOG.md): dated milestones and the detailed history of earlier checkpoints.
 - [LINUX_TOOLS.md](LINUX_TOOLS.md): Linux connection, capture, setup and decoder commands.
 - [DOCUMENTATION.md](DOCUMENTATION.md): maintenance policy.

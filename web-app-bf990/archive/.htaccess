@@ -1,0 +1,2 @@
+# Measurements are only served through cgi/api.cgi.
+Require all denied

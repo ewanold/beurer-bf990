@@ -1,5 +1,7 @@
 # Current work queue
 
+- [x] Phone-test the web upload (owner, 2026-12-30); details in the [web timeline sub-project](../web-app-bf990/AI/MAIN.md).
+
 ## Current checkpoint
 
 - [x] Show a straight trend line (least squares) in each Timeline chart for the selected range (2026-11-19, build passed).

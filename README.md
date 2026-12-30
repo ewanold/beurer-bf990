@@ -101,6 +101,8 @@ If a user is missing from the list, try again. A missing user may also use a dif
 
 Messengers and email store the file unencrypted, so treat it like any other health record.
 
+**Web upload** is optional and off by default. It is only useful if you run your own [web page](web-app-bf990/AI/MAIN.md).
+
 <br clear="right">
 
 ## Moving data to a second phone
@@ -113,8 +115,8 @@ Restoring merges the data: nothing is deleted. If both phones have a reading for
 
 ## Privacy
 
-- Measurements, names and settings stay on the phone. The app sends nothing to the internet.
-- The app talks only to the scale, over Bluetooth.
+- Measurements, names and settings stay on the phone. The app talks only to the scale, over Bluetooth.
+- The only exception is the optional **Web upload**: if you enter an address in Settings, the app sends the measurements there.
 - A backup leaves the phone only when you share or save it.
 
 ## Known limitations

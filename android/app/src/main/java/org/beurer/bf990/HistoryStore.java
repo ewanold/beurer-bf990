@@ -13,15 +13,18 @@ import java.util.List;
 final class HistoryStore extends SQLiteOpenHelper {
     static final String[] METRICS={"weight","bmi","fat","water","muscle"};
     static final class Point { final String date; final double value; Point(String d,double v){date=d;value=v;} }
-    HistoryStore(Context context){super(context,"measurements.db",null,1);}
+    HistoryStore(Context context){super(context,"measurements.db",null,2);}
     @Override public void onCreate(SQLiteDatabase db){
         db.execSQL("CREATE TABLE daily(user INTEGER NOT NULL, day TEXT NOT NULL, weight REAL NOT NULL, bmi REAL NOT NULL, fat REAL, water REAL, muscle REAL, weight_raw BLOB NOT NULL, body_raw BLOB, PRIMARY KEY(user,day))");
         db.execSQL("CREATE TABLE raw_archive(user INTEGER NOT NULL, day TEXT NOT NULL, weight_raw BLOB NOT NULL, body_raw BLOB, PRIMARY KEY(user,day))");
         String columns="user INTEGER NOT NULL, bucket TEXT NOT NULL, month TEXT NOT NULL, last_day TEXT NOT NULL, samples INTEGER NOT NULL, weight_sum REAL NOT NULL, weight_n INTEGER NOT NULL, bmi_sum REAL NOT NULL, bmi_n INTEGER NOT NULL, fat_sum REAL NOT NULL, fat_n INTEGER NOT NULL, water_sum REAL NOT NULL, water_n INTEGER NOT NULL, muscle_sum REAL NOT NULL, muscle_n INTEGER NOT NULL";
         db.execSQL("CREATE TABLE weekly("+columns+", PRIMARY KEY(user,bucket,month))");
         db.execSQL("CREATE TABLE monthly("+columns+", PRIMARY KEY(user,bucket,month))");
+        createUploads(db);
     }
-    @Override public void onUpgrade(SQLiteDatabase db,int oldVersion,int newVersion){throw new IllegalStateException("Unsupported database migration");}
+    /** Copy of each raw reading as the web page last acknowledged it; a replaced reading differs and is sent again. */
+    private static void createUploads(SQLiteDatabase db){db.execSQL("CREATE TABLE IF NOT EXISTS uploads(user INTEGER NOT NULL, day TEXT NOT NULL, weight_raw BLOB NOT NULL, body_raw BLOB, PRIMARY KEY(user,day))");}
+    @Override public void onUpgrade(SQLiteDatabase db,int oldVersion,int newVersion){if(oldVersion!=1||newVersion!=2)throw new IllegalStateException("Unsupported database migration");createUploads(db);}
     void save(Measurements.Reading r){
         SQLiteDatabase db=getWritableDatabase(); String day=r.time.toLocalDate().toString(); db.beginTransaction();
         try{
@@ -37,10 +40,11 @@ final class HistoryStore extends SQLiteOpenHelper {
         db.execSQL("UPDATE "+table+" SET last_day=MAX(last_day,?), samples=samples+?, weight_sum=weight_sum+?,weight_n=weight_n+?,bmi_sum=bmi_sum+?,bmi_n=bmi_n+?,fat_sum=fat_sum+?,fat_n=fat_n+?,water_sum=water_sum+?,water_n=water_n+?,muscle_sum=muscle_sum+?,muscle_n=muscle_n+? WHERE user=? AND bucket=? AND month=?",new Object[]{last,samples,sums[0],counts[0],sums[1],counts[1],sums[2],counts[2],sums[3],counts[3],sums[4],counts[4],user,bucket,month});
     }
     private static void compact(SQLiteDatabase db,LocalDate today){
+        // Older app versions stored 0 for values that were not measured; NULL reads as 0 here as well.
         String dailyCut=today.minusDays(27).toString();
         try(Cursor c=db.rawQuery("SELECT user,day,weight,bmi,fat,water,muscle FROM daily WHERE day < ? ORDER BY day",new String[]{dailyCut})){
             while(c.moveToNext()){
-                int user=c.getInt(0);String day=c.getString(1);LocalDate d=LocalDate.parse(day);String week=d.with(TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY)).toString(),month=day.substring(0,7);double[] sums=new double[5];long[] counts=new long[5];for(int i=0;i<5;i++)if(!c.isNull(i+2)){sums[i]=c.getDouble(i+2);counts[i]=1;}merge(db,"weekly",user,week,month,day,1,sums,counts);
+                int user=c.getInt(0);String day=c.getString(1);LocalDate d=LocalDate.parse(day);String week=d.with(TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY)).toString(),month=day.substring(0,7);double[] sums=new double[5];long[] counts=new long[5];for(int i=0;i<5;i++)if(c.getDouble(i+2)>0){sums[i]=c.getDouble(i+2);counts[i]=1;}merge(db,"weekly",user,week,month,day,1,sums,counts);
             }
         }
         db.delete("daily","day < ?",new String[]{dailyCut});
@@ -56,7 +60,7 @@ final class HistoryStore extends SQLiteOpenHelper {
         String m=METRICS[metric];List<Point> points=new ArrayList<>();
         if(range==2)append(db,points,"SELECT bucket, "+m+"_sum/"+m+"_n FROM monthly WHERE user=? AND "+m+"_n>0",user);
         if(range>=1)append(db,points,"SELECT bucket, "+m+"_sum/"+m+"_n FROM weekly WHERE user=? AND "+m+"_n>0",user);
-        append(db,points,"SELECT day, "+m+" FROM daily WHERE user=? AND "+m+" IS NOT NULL",user);
+        append(db,points,"SELECT day, "+m+" FROM daily WHERE user=? AND "+m+">0",user);
         points.sort((a,b)->a.date.compareTo(b.date));return points;
     }
     private static void append(SQLiteDatabase db,List<Point> into,String sql,int user){try(Cursor c=db.rawQuery(sql,new String[]{String.valueOf(user)})){while(c.moveToNext())into.add(new Point(c.getString(0),c.getDouble(1)));}}
@@ -71,6 +75,22 @@ final class HistoryStore extends SQLiteOpenHelper {
         int total(){return added+newer+skipped+rejected;}
     }
     /** All stored raw readings except the emulator sample user 255. */
+    // User 255 holds emulator samples and is never uploaded.
+    private static final String PENDING=" FROM raw_archive r LEFT JOIN uploads u ON u.user=r.user AND u.day=r.day WHERE r.user BETWEEN 1 AND 254 AND (u.user IS NULL OR u.weight_raw IS NOT r.weight_raw OR u.body_raw IS NOT r.body_raw)";
+    List<Raw> pendingUploads(int limit){
+        List<Raw> rows=new ArrayList<>();
+        try(Cursor c=getReadableDatabase().rawQuery("SELECT r.user,r.day,r.weight_raw,r.body_raw"+PENDING+" ORDER BY r.day,r.user LIMIT "+limit,null)){
+            while(c.moveToNext())rows.add(new Raw(c.getInt(0),c.getString(1),c.getBlob(2),c.isNull(3)?null:c.getBlob(3)));
+        }
+        return rows;
+    }
+    int pendingUploadCount(){try(Cursor c=getReadableDatabase().rawQuery("SELECT COUNT(*)"+PENDING,null)){c.moveToFirst();return c.getInt(0);}}
+    void markUploaded(List<Raw> rows){
+        SQLiteDatabase db=getWritableDatabase();db.beginTransaction();
+        try{for(Raw r:rows)db.execSQL("INSERT OR REPLACE INTO uploads VALUES(?,?,?,?)",new Object[]{r.user,r.day,r.weight,r.body});db.setTransactionSuccessful();}finally{db.endTransaction();}
+    }
+    /** Forgets all acknowledgements, for a new address or an emptied web archive. */
+    void clearUploads(){getWritableDatabase().delete("uploads",null,null);}
     List<Raw> rawArchive(){
         List<Raw> rows=new ArrayList<>();
         try(Cursor c=getReadableDatabase().rawQuery("SELECT user,day,weight_raw,body_raw FROM raw_archive WHERE user<>255 ORDER BY user,day",null)){

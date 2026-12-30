@@ -14,6 +14,8 @@ Changes on 2026-11-19, not yet committed:
 
 - Selected tabs and time-range buttons are filled with the accent blue, and the others are outlined. The title, Settings headings and the Connect and Save user buttons use the accent. Status messages are green (ready or done) or amber (searching or connecting). The owner reviewed this on the phone and finds it better. Follow-up: the Connect / repeat button is at the top of the Current page until today's measurement arrives or while an error is shown, and all Settings action buttons use the accent. The follow-up build passed and is not yet viewed on a device.
 
+Update 2026-12-30, not yet committed: optional upload to the separate [web timeline](../web-app-bf990/AI/MAIN.md) (`UploadService.java`, app database version 2). Works on the owner's phone.
+
 ## Next steps
 
 1. Check the trend line and the new colors on the phone. Decide on a slope label (e.g. kg per week) and on optional per-metric colors.

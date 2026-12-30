@@ -28,7 +28,8 @@ final class Measurements {
     }
     static void body(Reading r,byte[] b) {
         if (b.length!=14 || u16(b,0)!=0x0398) throw new IllegalArgumentException("Unsupported body composition packet: expected 14 bytes and flags 0x0398");
-        r.bodyRaw=b.clone(); boolean empty=true; for(int i=2;i<b.length;i++) if(b[i]!=0) empty=false;
-        if (!empty) { r.fat=u16(b,2)*0.1; r.muscle=u16(b,6)*0.1; if(r.weight>0) r.water=u16(b,10)*0.005/r.weight*100; }
+        r.bodyRaw=b.clone(); r.fat=measured(u16(b,2)*0.1); r.muscle=measured(u16(b,6)*0.1); r.water=r.weight>0?measured(u16(b,10)*0.005/r.weight*100):null;
     }
+    /** The scale sends 0 for a value it could not measure, sometimes with other fields filled. */
+    private static Double measured(double v) { return v>0?Double.valueOf(v):null; }
 }

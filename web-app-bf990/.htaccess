@@ -1,0 +1,4 @@
+# Browsers must check for a new version on every visit; unchanged files are still not sent again.
+<IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+</IfModule>

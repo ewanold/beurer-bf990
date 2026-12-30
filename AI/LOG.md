@@ -1,5 +1,17 @@
 # Project log
 
+## 2026-12-30 — Restore from the web timeline
+
+The web timeline offers its archive as a zip in the app's backup format, and Settings has a **Restore from web page** button that uses the existing import with its confirmation. Tested in the emulator with synthetic data (60 readings, empty app).
+
+## 2026-12-30 — Zero body values
+
+One reading had valid weight and BMI but 0 for fat, water and muscle, with another body field filled, so it was charted as real zeros. App and web timeline now treat a 0 in these values as not measured. Raw packets are unchanged; zeros already stored are ignored when charts and averages are built.
+
+## 2026-12-30 — Optional web upload
+
+Added a buffered upload of stored readings to the separate [web timeline](../web-app-bf990/AI/MAIN.md). The debug APK was built and tested in the emulator with synthetic data, including the database update and delayed delivery. The owner then confirmed the upload on the phone; GrapheneOS had blocked it until its Network permission was allowed. The app database moves from version 1 to 2 (one added table), so an older APK can no longer open it.
+
 ## 2026-11-19 — Selected-state buttons and accent color
 
 Top navigation and timeline range buttons now show the selected one filled with the accent blue (white bold text) and the others light with an outline. The title, Settings card headings, and the Connect and Save user buttons use the accent color. Status messages are green when ready or done and amber while searching or connecting; errors stay red. Per-metric colors were proposed and deferred until the owner has seen this version. Debug build passed; not yet viewed on a device.

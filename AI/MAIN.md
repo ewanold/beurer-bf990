@@ -4,7 +4,11 @@
 
 Read BF990 weight/body-composition measurements directly over Bluetooth on Linux. Keep profiles, credentials, captures, and observed values local. Wi-Fi setup failed and cloud sharing is unwanted. Document verified BF990 behavior without assuming compatibility with other models.
 
-## Current checkpoint: 2026-11-19
+## Current checkpoint: 2026-12-30
+
+The app can optionally send its readings to the separate [web timeline](../web-app-bf990/AI/MAIN.md) and restore them from there. The upload works on the owner's phone; restoring on another device is not tested yet. See [HANDOVER.md](HANDOVER.md).
+
+## Checkpoint: 2026-11-19
 
 The app is in daily use on the owner's phone. Timeline charts now show a least-squares trend line (built, not yet viewed on a device). The README was rewritten for app users with screenshots; Linux tool documentation moved to [LINUX_TOOLS.md](LINUX_TOOLS.md), and the handover was reduced to the current state with history moved to [LOG.md](LOG.md). See [HANDOVER.md](HANDOVER.md).
 

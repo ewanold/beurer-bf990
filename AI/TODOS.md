@@ -1,6 +1,8 @@
 # Current work queue
 
 - [x] Phone-test the web upload (owner, 2026-12-30); details in the [web timeline sub-project](../web-app-bf990/AI/MAIN.md).
+- [ ] Restore from the web page on another device.
+- [ ] Confirm delayed upload of a real morning measurement taken with Wi-Fi off and the app closed.
 
 ## Current checkpoint
 

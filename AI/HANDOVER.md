@@ -2,11 +2,13 @@
 
 This page holds only the current checkpoint, the rules that are still in force, and the private files to preserve. The history of earlier checkpoints, experiments and decisions is in [LOG.md](LOG.md); the full former handover text is under [Detailed checkpoint history](LOG.md#detailed-checkpoint-history-moved-from-handovermd-on-2026-11-19).
 
-## Current checkpoint: 2026-11-19
+## Current checkpoint: 2026-12-30
 
 The Android app is in daily use on the owner's phone with the BF990 (firmware V02.13). Measurements are read and displayed correctly, and user switching and settings changes work (owner report, 2026-11-11). The owner committed the backup/restore and healthy-range work (`3186e7d`, `c6a1d5c`).
 
-Changes on 2026-11-19, not yet committed:
+Optional upload to the separate [web timeline](../web-app-bf990/AI/MAIN.md) and restore from it (`UploadService.java`, app database version 2): committed in `f68d652` and pushed to `origin/master`. The upload works on the owner's phone and the latest APK is installed there. Restoring on another device and delayed upload of a real morning measurement are not tested yet.
+
+Changes on 2026-11-19, committed in `d67b87e`:
 
 - History charts on the Timeline page show a dashed least-squares trend line over the displayed points of the selected range (`Trend.java`, `HistoryChart.java`). The axis is widened so that both line endpoints are visible. In the "6 months" and "All" ranges weekly and monthly averages count as single points. Fewer than two distinct days give no line. The debug build passed and a numeric check of the fit passed. A visual check is still needed: the emulator was killed for lack of free RAM on optiplex-3060-3.
 - `README.md` was rewritten for app users, with the owner's screenshots in `images/`. Linux tool documentation moved to [LINUX_TOOLS.md](LINUX_TOOLS.md). Earlier handover sections moved to [LOG.md](LOG.md).
@@ -14,12 +16,10 @@ Changes on 2026-11-19, not yet committed:
 
 - Selected tabs and time-range buttons are filled with the accent blue, and the others are outlined. The title, Settings headings and the Connect and Save user buttons use the accent. Status messages are green (ready or done) or amber (searching or connecting). The owner reviewed this on the phone and finds it better. Follow-up: the Connect / repeat button is at the top of the Current page until today's measurement arrives or while an error is shown, and all Settings action buttons use the accent. The follow-up build passed and is not yet viewed on a device.
 
-Update 2026-12-30, not yet committed: optional upload to the separate [web timeline](../web-app-bf990/AI/MAIN.md) (`UploadService.java`, app database version 2). Works on the owner's phone.
-
 ## Next steps
 
 1. Check the trend line and the new colors on the phone. Decide on a slope label (e.g. kg per week) and on optional per-metric colors.
-2. Transfer a real backup to the second phone and click through Restore from file.
+2. Restore real data on a second device, with **Restore from web page** and with Restore from file.
 3. Check the shared signing directory access controls and keep a backup of `database/signing/debug.keystore`.
 4. Remaining features: user registration on an empty scale, clock correction, battery display, error/reconnect paths. See [TODOS.md](TODOS.md).
 

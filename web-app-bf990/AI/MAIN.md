@@ -6,10 +6,13 @@ A separate sub-project: a small web page for the home network that shows the Tim
 
 - Web page and API run on the owner's server (Apache, Python 3.6). API tests pass; the page was checked with synthetic data in light and dark mode.
 - App upload: the debug APK is built. Tested in the API 36 emulator with synthetic data and a local copy of the web app: database update from version 1, first upload of 701 readings, a changed reading delivered after Wi-Fi came back with the app closed, and the 30-minute retry when the server is unreachable. Works on the owner's phone since 2026-12-30 (GrapheneOS, 55 readings waiting before the first upload). Delayed delivery of a real measurement is not confirmed yet.
+- **Restore from web page** passed in the emulator with synthetic data; not yet tried on a second device.
+
 ## Next steps
 
 1. Take a measurement with Wi-Fi off, turn it on later, and check that the reading arrives without opening the app.
 2. Restrict the page to the home network in the Apache configuration (`Require ip ...`).
+3. Restore on another device, see [Restoring a phone](#restoring-a-phone).
 
 ## Parts
 
